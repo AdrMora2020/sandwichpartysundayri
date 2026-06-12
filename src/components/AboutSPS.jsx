@@ -55,11 +55,12 @@ export default function AboutSPS() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <AutoVideo
-              src="/videos/about-sps.mp4"
-              caption="Yes, I am cheap with other people's money — thanks Pops."
-              ratio="4 / 3"
-            />
+            <figure className="about-photo">
+              <img src="/photos/sunday-1.jpg"
+                alt="A Sandwich Party Sunday volunteer carrying bagged lunches through downtown Providence"
+                onError={(e) => { e.currentTarget.closest('.about-photo').style.display = 'none' }} />
+              <figcaption>Out on the streets of Providence</figcaption>
+            </figure>
           </Reveal>
         </div>
 

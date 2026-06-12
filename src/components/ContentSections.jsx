@@ -71,11 +71,6 @@ export function Where() {
           </div>
           <p className="muted-note">Rain or shine — come hungry, leave lifted.</p>
         </Reveal>
-        <div className="snap-row">
-          <Polaroid src="/photos/sunday-1.jpg" rot={-4}
-            alt="A volunteer in a Sandwich Party Sunday shirt carrying bagged lunches through downtown Providence"
-            caption="Out on the streets" />
-        </div>
       </div>
     </section>
   )
@@ -108,6 +103,11 @@ export function Donate() {
   return (
     <section className="section section--donate" id="donate">
       <Crumbs variant={0} />
+      <div className="side-photo side-photo--right">
+        <Polaroid src="/photos/sunday-2.jpg" rot={4}
+          alt="Volunteers assembling peanut butter and jelly sandwiches along a long table"
+          caption="Assembly line of love" />
+      </div>
       <div className="wrap narrow center">
         <Reveal><span className="kicker">Get Involved</span><h2 className="section__title">Friend &amp; Fundraising</h2></Reveal>
         <Reveal delay={0.05}>
@@ -143,12 +143,6 @@ export function Donate() {
           </div>
         </Reveal>
 
-        <div className="snap-row">
-          <Polaroid src="/photos/sunday-2.jpg" rot={-3}
-            alt="Volunteers assembling peanut butter and jelly sandwiches along a long table"
-            caption="Assembly line of love" />
-        </div>
-
         <Reveal delay={0.15}>
           <div className="cta-row">
             {/* TODO: replace # with the real donation link (GoFundMe / PayPal / Stripe) */}
@@ -165,15 +159,15 @@ export function Connect() {
   return (
     <section className="section section--tint" id="connect">
       <Crumbs variant={1} />
+      <div className="side-photo side-photo--left">
+        <Polaroid src="/photos/sunday-3.jpg" rot={-4}
+          alt="Volunteers wheeling a cart of food supplies through downtown Providence"
+          caption="Loading up for Sunday" />
+      </div>
       <div className="wrap narrow center">
         <Reveal><span className="kicker">Say Hello</span><h2 className="section__title">Connect with SPS</h2></Reveal>
         <Reveal delay={0.05}>
           <p className="lead">Follow the journey, share it, or reach out to get involved.</p>
-          <div className="snap-row">
-            <Polaroid src="/photos/sunday-3.jpg" rot={4}
-              alt="Volunteers wheeling a cart of food supplies through downtown Providence"
-              caption="Loading up for Sunday" />
-          </div>
           <div className="connect-row">
             <a className="connect-link" href="https://www.instagram.com/sandwichpartysundayri?utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
             <a className="connect-link" href="mailto:lucasj61106@gmail.com">Email</a>

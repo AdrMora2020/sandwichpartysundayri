@@ -331,6 +331,27 @@ section[id] { scroll-margin-top: 88px; }
 .snap figcaption { font-family: 'Pacifico', cursive; color: var(--grape); font-size: 18px; margin-top: 12px; text-align: center; }
 @media (max-width: 480px) { .snap img { width: 230px; } }
 
+/* a photo tucked into a section's top corner, beside the heading (text stays put) */
+.side-photo { position: absolute; top: clamp(60px, 8vh, 116px); z-index: 4; }
+.side-photo--right { right: clamp(14px, 4vw, 78px); }
+.side-photo--left  { left:  clamp(14px, 4vw, 78px); }
+.side-photo .snap { max-width: 208px; padding: 10px 10px 12px; }
+.side-photo .snap img { width: 184px; max-height: 240px; object-fit: cover; }
+.side-photo .snap figcaption { font-size: 15px; margin-top: 9px; }
+@media (max-width: 920px) {
+  .side-photo { position: static; display: flex; justify-content: center; margin: 32px 0 0; }
+  .side-photo--right, .side-photo--left { right: auto; left: auto; }
+  .side-photo .snap img { width: 240px; max-height: none; }
+}
+
+/* plain framed photo (About SPS, in the old video slot) */
+.about-photo { margin: 0; width: 100%; }
+.about-photo img {
+  width: 100%; max-height: 600px; object-fit: cover; object-position: center 28%; display: block;
+  border-radius: 22px; border: 3px solid var(--crust); box-shadow: 0 16px 44px rgba(110,74,38,0.20);
+}
+.about-photo figcaption { margin-top: 12px; text-align: center; font-style: italic; color: var(--ink-soft); font-size: 14px; }
+
 /* ---------------- Donor spotlight (Navigant) ---------------- */
 .donor-spotlight {
   display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 34px; align-items: center; text-align: left;
