@@ -135,6 +135,27 @@ export default function App() {
               Sandwich Party Sunday is trying to create!
             </p>
           </Reveal>
+
+          {/* Featured donation moment */}
+          <Reveal delay={0.05}>
+            <div className="donor-spotlight">
+              <div className="donor-spotlight__photo">
+                <img src="/photos/navigant-photo.jpg"
+                  alt="Lucas Johnson accepting a $5,000 donation check from Navigant Credit Union"
+                  onError={(e) => { e.currentTarget.closest('.donor-spotlight').classList.add('no-photo') }} />
+              </div>
+              <div className="donor-spotlight__body">
+                <span className="donor-spotlight__tag">Featured Sponsor</span>
+                <h3>A $5,000 gift from Navigant Credit Union</h3>
+                <p>
+                  Navigant Credit Union stepped up in a huge way — presenting Sandwich Party Sunday with a
+                  <strong> $5,000 donation</strong> to keep the bagged lunches coming. Generosity like this is what
+                  turns Sundays into real change across Rhode Island.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
           <Reveal delay={0.05}>
             <div className="sponsor-grid">
               {SPONSORS.map((s) => (

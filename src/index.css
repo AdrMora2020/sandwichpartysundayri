@@ -315,6 +315,47 @@ section[id] { scroll-margin-top: 88px; }
 .mission__sig span { display: block; font-size: 21px; color: var(--ink); }
 .mission__sig small { display: block; font-size: 13px; font-weight: 500; color: var(--crust-dark); letter-spacing: 0.04em; }
 
+/* ---------------- Scrapbook photos (reusable polaroid) ---------------- */
+.snap-row { display: flex; justify-content: center; margin-top: 40px; }
+.snap {
+  display: inline-block; margin: 0; padding: 12px 12px 14px; background: #fffdf6;
+  border-radius: 5px; box-shadow: 0 20px 46px rgba(110,74,38,0.26);
+  position: relative; cursor: default; max-width: 300px;
+}
+.snap::before {
+  content: ''; position: absolute; top: -14px; left: 50%; transform: translateX(-50%) rotate(-4deg);
+  width: 104px; height: 28px; background: rgba(224,168,46,0.5); box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+.snap--grape::before { background: rgba(116,48,74,0.45); }
+.snap img { display: block; width: 270px; height: auto; max-height: 360px; object-fit: cover; border-radius: 2px; }
+.snap figcaption { font-family: 'Pacifico', cursive; color: var(--grape); font-size: 18px; margin-top: 12px; text-align: center; }
+@media (max-width: 480px) { .snap img { width: 230px; } }
+
+/* ---------------- Donor spotlight (Navigant) ---------------- */
+.donor-spotlight {
+  display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 34px; align-items: center; text-align: left;
+  max-width: 900px; margin: 44px auto 8px; padding: 22px;
+  background: rgba(255,255,255,0.6); border: 1.5px solid rgba(110,74,38,0.16);
+  border-radius: 26px; box-shadow: 0 18px 48px rgba(110,74,38,0.12);
+}
+.donor-spotlight__photo img {
+  width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;
+  border-radius: 18px; border: 3px solid var(--crust); box-shadow: 0 12px 30px rgba(110,74,38,0.18);
+}
+.donor-spotlight.no-photo .donor-spotlight__photo { display: none; }
+.donor-spotlight.no-photo { grid-template-columns: 1fr; max-width: 640px; }
+.donor-spotlight__tag {
+  display: inline-block; font-family: 'Fredoka', sans-serif; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.14em; font-size: 12px; color: var(--ink); background: var(--punch);
+  padding: 5px 12px; border-radius: 999px; box-shadow: 0 3px 0 var(--punch-deep); margin-bottom: 14px;
+}
+.donor-spotlight__body h3 { font-size: clamp(22px, 2.6vw, 30px); color: var(--grape); margin-bottom: 12px; line-height: 1.12; }
+.donor-spotlight__body p { margin: 0; font-size: 16px; color: var(--ink-soft); line-height: 1.6; }
+@media (max-width: 720px) {
+  .donor-spotlight { grid-template-columns: 1fr; gap: 22px; text-align: center; }
+  .donor-spotlight__photo img { max-width: 320px; margin: 0 auto; }
+}
+
 /* ---------------- About SPS ---------------- */
 .section--about { background:
   radial-gradient(120% 80% at 50% -10%, rgba(217,169,94,0.16), transparent 60%); }

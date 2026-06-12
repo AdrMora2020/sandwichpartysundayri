@@ -94,9 +94,8 @@ export default function Navbar() {
                 {/* TODO: real donation link */}
                 <a className="drawer__donate" href="#donate" onClick={() => setOpen(false)}>Donate ♥</a>
                 <div className="drawer__socials">
-                  <a href="#connect" onClick={() => setOpen(false)}>Instagram</a>
-                  <a href="#connect" onClick={() => setOpen(false)}>Facebook</a>
-                  <a href="#connect" onClick={() => setOpen(false)}>Email</a>
+                  <a href="https://www.instagram.com/sandwichpartysundayri?utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+                  <a href="mailto:lucasj61106@gmail.com">Email</a>
                 </div>
               </div>
 
