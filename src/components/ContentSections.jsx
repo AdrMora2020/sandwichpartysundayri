@@ -80,6 +80,11 @@ export function Vision() {
   return (
     <section className="section" id="vision">
       <Crumbs variant={2} />
+      <div className="side-photo side-photo--right">
+        <Polaroid src="/photos/sunday-4.jpg" rot={3}
+          alt="The full Sandwich Party Sunday volunteer team posing together in front of a mural"
+          caption="The Sunday crew" />
+      </div>
       <div className="wrap narrow">
         <Reveal><span className="kicker">What's Next</span><h2 className="section__title">Vision for the Future</h2></Reveal>
         <Reveal delay={0.05}>
@@ -89,11 +94,6 @@ export function Vision() {
             kindness is the default, not the exception.
           </p>
         </Reveal>
-        <div className="snap-row snap-row--left">
-          <Polaroid src="/photos/sunday-4.jpg" rot={-3}
-            alt="The full Sandwich Party Sunday volunteer team posing together in front of a mural"
-            caption="The Sunday crew" />
-        </div>
       </div>
     </section>
   )
