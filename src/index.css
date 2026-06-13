@@ -340,8 +340,9 @@ section[id] { scroll-margin-top: 88px; }
 .side-photo .snap { max-width: 208px; padding: 10px 10px 12px; }
 .side-photo .snap img { width: 184px; max-height: 240px; object-fit: cover; }
 .side-photo .snap figcaption { font-size: 15px; margin-top: 9px; }
-@media (max-width: 920px) {
+@media (max-width: 1200px) {
   .side-photo { position: static; display: flex; justify-content: center; margin: 32px 0 0; }
+  .side-photo--left { justify-content: flex-start; }
   .side-photo--right, .side-photo--left { right: auto; left: auto; }
   .side-photo .snap img { width: 240px; max-height: none; }
 }
