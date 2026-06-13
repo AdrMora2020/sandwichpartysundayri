@@ -177,6 +177,7 @@ export default function App() {
             <a href="#about-sps">About</a>
             <a href="#donate">Donate</a>
             <a href="#connect">Connect</a>
+            <a href="mailto:lucasj61106@gmail.com">Email</a>
           </nav>
         </div>
       </footer>
