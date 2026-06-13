@@ -91,8 +91,7 @@ export default function Navbar() {
               </motion.ul>
 
               <div className="drawer__foot">
-                {/* TODO: real donation link */}
-                <a className="drawer__donate" href="#donate" onClick={() => setOpen(false)}>Donate ♥</a>
+                <a className="drawer__donate" href="https://buy.stripe.com/5kQbJ1axX3aa277bDm9sk04" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Donate ♥</a>
                 <div className="drawer__socials">
                   <a href="https://www.instagram.com/sandwichpartysundayri?utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
                   <a href="mailto:lucasj61106@gmail.com">Email</a>

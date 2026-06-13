@@ -145,8 +145,7 @@ export function Donate() {
 
         <Reveal delay={0.15}>
           <div className="cta-row">
-            {/* TODO: replace # with the real donation link (GoFundMe / PayPal / Stripe) */}
-            <a className="btn btn--primary" href="#" target="_blank" rel="noopener noreferrer">Donate Here</a>
+            <a className="btn btn--primary" href="https://buy.stripe.com/5kQbJ1axX3aa277bDm9sk04" target="_blank" rel="noopener noreferrer">Donate Here</a>
             <a className="btn btn--ghost" href="#connect">Volunteer with us</a>
           </div>
         </Reveal>
