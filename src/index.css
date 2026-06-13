@@ -317,6 +317,8 @@ section[id] { scroll-margin-top: 88px; }
 
 /* ---------------- Scrapbook photos (reusable polaroid) ---------------- */
 .snap-row { display: flex; justify-content: center; margin-top: 40px; }
+.snap-row--left { justify-content: flex-start; }
+@media (max-width: 920px) { .snap-row--left { justify-content: center; } }
 .snap {
   display: inline-block; margin: 0; padding: 12px 12px 14px; background: #fffdf6;
   border-radius: 5px; box-shadow: 0 20px 46px rgba(110,74,38,0.26);

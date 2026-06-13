@@ -89,8 +89,8 @@ export function Vision() {
             kindness is the default, not the exception.
           </p>
         </Reveal>
-        <div className="snap-row">
-          <Polaroid src="/photos/sunday-4.jpg" rot={3}
+        <div className="snap-row snap-row--left">
+          <Polaroid src="/photos/sunday-4.jpg" rot={-3}
             alt="The full Sandwich Party Sunday volunteer team posing together in front of a mural"
             caption="The Sunday crew" />
         </div>
