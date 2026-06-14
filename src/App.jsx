@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Analytics } from '@vercel/analytics/react'
 import Navbar from './components/Navbar.jsx'
 import HeartReveal from './components/HeartReveal.jsx'
 import AboutSPS from './components/AboutSPS.jsx'
@@ -181,6 +182,8 @@ export default function App() {
           </nav>
         </div>
       </footer>
+
+      <Analytics />
     </div>
   )
 }
