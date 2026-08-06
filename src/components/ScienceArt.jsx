@@ -3,7 +3,7 @@ import { motion, useReducedMotion, useMotionValue, useSpring } from 'framer-moti
 
 /* ------------------------------------------------------------------
    "Emotional contagion" network. A single warm interaction at the centre
-   sends a wave of positivity outward — nodes (people) light up ring by ring,
+   sends a wave of positivity outward. Nodes (people) light up ring by ring,
    connection lines pulse, ripples expand. Reacts to the mouse with a soft 3D
    tilt so it feels alive. This literally diagrams the copy beside it.
 ------------------------------------------------------------------- */
@@ -95,7 +95,7 @@ export default function ScienceArt() {
           />
         ))}
 
-        {/* connection lines — energy flows outward */}
+        {/* connection lines: energy flows outward */}
         {LINES.map((l, i) => (
           <motion.line key={`l${i}`} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2}
             stroke="var(--punch)" strokeWidth="1.4" strokeLinecap="round" strokeDasharray="2 7"
@@ -123,7 +123,7 @@ export default function ScienceArt() {
           </g>
         ))}
 
-        {/* the warm heart at the centre — the original spark */}
+        {/* the warm heart at the centre: the original spark */}
         <motion.path d={HEART} fill="var(--heart-red)" filter="url(#sci-glow)"
           animate={reduce ? {} : { scale: [1, 1.07, 1.01, 1.04, 1] }}
           transition={loop({ duration: 1.3, times: [0, 0.12, 0.26, 0.4, 1], repeatDelay: 0.18 })}

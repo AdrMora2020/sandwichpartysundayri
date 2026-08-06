@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190">
-  <path d="M100 178 C 100 178, 18 120, 18 68 C 18 38, 44 22, 70 33 C 86 40, 96 51, 100 64 C 104 51, 114 40, 130 33 C 156 22, 182 38, 182 68 C 182 120, 100 178, 100 178 Z" fill="#D9A95E" stroke="#6E4A26" stroke-width="6"/>
-  <path d="M100 64 C 100 64, 42 110, 38 74 C 36 52, 52 42, 70 50 C 84 56, 96 56, 100 64 Z" fill="#C5853C" transform="translate(100 96) scale(0.82) translate(-100 -96)"/>
-  <path d="M100 64 C 104 56, 116 56, 130 50 C 148 42, 164 52, 162 74 C 158 110, 100 64, 100 64 Z" fill="#74304A" transform="translate(100 96) scale(0.82) translate(-100 -96)"/>
-</svg>

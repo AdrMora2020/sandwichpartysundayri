@@ -41,7 +41,7 @@ export default function AboutSPS() {
                 disadvantaged individuals.
               </p>
               <p>
-                Conversation is the most important component of Sandwich Party Sunday — meaningful
+                Conversation is the most important component of Sandwich Party Sunday: meaningful
                 conversations that instill a sense of control over one's life, and spark that internal
                 motivation it takes to succeed in this world.
               </p>
@@ -84,7 +84,7 @@ export default function AboutSPS() {
           <div className="about-action">
             <AutoVideo
               src="/videos/in-action.mp4"
-              caption="My only video in action (that I didn't know was taken) — because we don't believe in recording these lovely human beings at their lowest."
+              caption="My only video in action (that I didn't know was taken), because we don't believe in recording these lovely human beings at their lowest."
               ratio="3 / 4"
             />
           </div>

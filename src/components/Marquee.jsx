@@ -1,4 +1,4 @@
-// Retro scrolling ribbon — pure CSS animation (paused under prefers-reduced-motion via index.css).
+// Retro scrolling ribbon: pure CSS animation (paused under prefers-reduced-motion via index.css).
 // Content is duplicated so the loop is seamless.
 const WORDS = [
   'Peace & Love',

@@ -14,7 +14,7 @@ function Reveal({ children, delay = 0 }) {
   )
 }
 
-// "About Me" — the founder's personal story, paired with a candid shot of him
+// "About Me": the founder's personal story, paired with a candid shot of him
 // bagging lunches on a Sunday. Photo gracefully hides itself if the file is missing.
 export default function Founder() {
   return (
@@ -34,7 +34,7 @@ export default function Founder() {
                 alt="Portrait of Lucas Johnson, founder of Sandwich Party Sunday"
                 onError={(e) => { e.currentTarget.closest('.founder-photo').style.display = 'none' }}
               />
-              <figcaption>Lucas Johnson — Founder &amp; Executive Director</figcaption>
+              <figcaption>Lucas Johnson, Founder &amp; Executive Director</figcaption>
             </figure>
           </Reveal>
 
@@ -43,13 +43,13 @@ export default function Founder() {
               <p className="founder-hi">Hello, beautiful soul.</p>
               <p>
                 My name is <strong>Lucas Johnson</strong>, and I'm a student at the University of Rhode Island
-                pursuing a degree in <strong>neuroscience</strong> — with dreams of working in research one day, to
+                pursuing a degree in <strong>neuroscience</strong>, with dreams of working in research one day, to
                 help change the way our world understands its own thoughts and emotions.
               </p>
               <p>
                 I started Sandwich Party Sunday independently in the summer of <strong>'24</strong>, with a goal of
-                improving the overall emotional status of our disadvantaged community in Rhode Island — a community
-                saturated in negative thoughts and self-beliefs — one bagged lunch at a time.
+                improving the overall emotional status of our disadvantaged community in Rhode Island, a community
+                saturated in negative thoughts and self-beliefs, one bagged lunch at a time.
               </p>
               <p>
                 It's a goal I'll continue to pursue and amplify in the summer of <strong>'25</strong> and beyond.

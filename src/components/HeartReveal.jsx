@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { motion, useScroll, useSpring, useTransform, useMotionValue, useMotionTemplate } from 'framer-motion'
 import HeartHalf from './HeartHalf.jsx'
 
-// Floating PB&J "crumbs" that fill the empty space — idle float (inner) + scroll parallax (outer).
+// Floating PB&J "crumbs" that fill the empty space: idle float (inner) + scroll parallax (outer).
 const CRUMBS = [
   // --- left column ---
   { x: '8%',  y: '20%', s: 26, col: 'var(--pb)',    o: 0.5, drift: -120, dur: 6 },
@@ -123,7 +123,7 @@ export default function HeartReveal() {
             </span>
           </motion.div>
 
-          {/* heartbeat wrapper — calm lub-dub, ~44 bpm so it feels alive but unhurried */}
+          {/* heartbeat wrapper: calm lub-dub, ~44 bpm so it feels alive but unhurried */}
           <motion.div
             className="hero__heart"
             animate={{ scale: [1, 1.055, 1.005, 1.03, 1] }}

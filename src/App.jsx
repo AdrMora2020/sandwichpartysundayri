@@ -51,7 +51,7 @@ export default function App() {
           <Reveal>
             <p className="quote__mark">
               &ldquo;Everything has beauty, but not everyone sees it&rdquo;
-              <span className="quote__by">— Confucius</span>
+              <span className="quote__by">Confucius</span>
             </p>
           </Reveal>
         </div>
@@ -109,13 +109,13 @@ export default function App() {
       {/* By the numbers */}
       <Facts />
 
-      {/* 4. About SPS — story, goals, in-action videos */}
+      {/* 4. About SPS: story, goals, in-action videos */}
       <AboutSPS />
 
-      {/* 5. Meet the Founder — Lucas's story */}
+      {/* 5. Meet the Founder: Lucas's story */}
       <Founder />
 
-      {/* 6–8. Sidebar-linked sections */}
+      {/* 6 to 8. Sidebar-linked sections */}
       <Science />
       <Where />
       <Vision />
@@ -149,7 +149,7 @@ export default function App() {
                 <span className="donor-spotlight__tag">Featured Sponsor</span>
                 <h3>A $5,000 gift from Navigant Credit Union</h3>
                 <p>
-                  Navigant Credit Union stepped up in a huge way — presenting Sandwich Party Sunday with a
+                  Navigant Credit Union stepped up in a huge way, presenting Sandwich Party Sunday with a
                   <strong> $5,000 donation</strong> to keep the bagged lunches coming. Generosity like this is what
                   turns Sundays into real change across Rhode Island.
                 </p>

@@ -31,7 +31,7 @@ function CountUp({ to, suffix = '', duration = 1200 }) {
   return <span ref={ref}>{val}{suffix}</span>
 }
 
-// Every figure here is factual — nothing invented about the nonprofit's reach.
+// Every figure here is factual. Nothing invented about the nonprofit's reach.
 export default function Facts() {
   return (
     <section className="section section--facts" aria-label="Sandwich Party Sunday by the numbers">
@@ -46,7 +46,7 @@ export default function Facts() {
         >
           <div className="fact">
             <span className="fact__num"><CountUp to={2024} duration={1600} /></span>
-            <span className="fact__label">Founded — Summer of &rsquo;24</span>
+            <span className="fact__label">Founded in the Summer of &rsquo;24</span>
           </div>
           <div className="fact">
             <span className="fact__num">501(c)(3)</span>

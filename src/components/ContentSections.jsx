@@ -16,8 +16,7 @@ function Reveal({ children, delay = 0 }) {
   )
 }
 
-// Each menu link lands on one of these. Copy is from the Canva where available, and clearly
-// marked placeholders where the client still needs to supply details.
+// Each menu link in the navbar lands on one of these sections.
 export function Science() {
   return (
     <section className="section" id="science">
@@ -29,12 +28,12 @@ export function Science() {
             <div className="science-copy">
               <p className="lead">
                 There's real psychology behind a bagged lunch. A single positive interaction can shift a person's
-                emotional state — and emotional states are contagious. When we lift one individual out of a negative,
+                emotional state, and emotional states are contagious. When we lift one individual out of a negative,
                 limiting headspace, that change ripples outward through their whole community.
               </p>
               <p className="lead">
                 By saturating Rhode Island's most challenged neighborhoods with hope, optimism, and genuine human
-                connection, Sandwich Party Sunday helps people align with the internal motivation it takes to rise — and
+                connection, Sandwich Party Sunday helps people align with the internal motivation it takes to rise, and
                 helps entire communities not just change, but excel.
               </p>
               <div className="sci-chips">
@@ -61,7 +60,7 @@ export function Where() {
         <Reveal><span className="kicker">Find Us</span><h2 className="section__title">Where &amp; When</h2></Reveal>
         <Reveal delay={0.05}>
           <p className="lead">
-            Join us every Sunday — meeting people where they are, sharing a bagged lunch, and starting a
+            Join us every Sunday, meeting people where they are, sharing a bagged lunch, and starting a
             conversation.
           </p>
           <div className="info-cards">
@@ -69,7 +68,7 @@ export function Where() {
             <div className="info-card"><h3>Where</h3><p>Mathewson Street Church<br />Providence, RI</p></div>
             <div className="info-card"><h3>Who</h3><p>Anyone who needs a meal and a moment.</p></div>
           </div>
-          <p className="muted-note">Rain or shine — come hungry, leave lifted.</p>
+          <p className="muted-note">Rain or shine. Come hungry, leave lifted.</p>
         </Reveal>
       </div>
     </section>
@@ -90,7 +89,7 @@ export function Vision() {
         <Reveal delay={0.05}>
           <p className="lead">
             The goal is simple and enormous: practice the change we want to create world-wide, one bagged lunch at a
-            time. We're building toward a movement that spreads compassion further than any one neighborhood — until
+            time. We're building toward a movement that spreads compassion further than any one neighborhood, until
             kindness is the default, not the exception.
           </p>
         </Reveal>
@@ -112,7 +111,7 @@ export function Donate() {
         <Reveal><span className="kicker">Get Involved</span><h2 className="section__title">Friend &amp; Fundraising</h2></Reveal>
         <Reveal delay={0.05}>
           <p className="lead">
-            Every dollar becomes another lunch, another conversation, another spark of hope. Give what you can — or
+            Every dollar becomes another lunch, another conversation, another spark of hope. Give what you can, or
             lend your hands on a Sunday.
           </p>
         </Reveal>
@@ -129,14 +128,14 @@ export function Donate() {
             <div className="offer-card">
               <h3>A Feeling That Stays</h3>
               <p>
-                Volunteering gives a wonderful sense of self-fulfillment — a feeling that never fades after
+                Volunteering gives a wonderful sense of self-fulfillment, a feeling that never fades after
                 participating each Sunday.
               </p>
             </div>
             <div className="offer-card">
               <h3>Mutual Benefit</h3>
               <p>
-                We're always forming partnerships with our sponsors — the more donations we receive, the more we can
+                We're always forming partnerships with our sponsors. The more donations we receive, the more we can
                 do for them in return.
               </p>
             </div>

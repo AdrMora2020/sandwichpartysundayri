@@ -1,5 +1,5 @@
 /* ============================================================
-   Sandwich Party Sunday — Global styles & brand tokens
+   Sandwich Party Sunday. Global styles & brand tokens
    ============================================================ */
 :root {
   /* Brand palette (sampled from the Canva design) */
@@ -578,7 +578,7 @@ section[id] { scroll-margin-top: 88px; }
 .footer a:hover { opacity: 1; }
 
 /* ---------------- Responsive ---------------- */
-/* tablet & down: the left scroll-rail crowds narrow screens — hide it */
+/* tablet & down: the left scroll-rail crowds narrow screens, so hide it */
 @media (max-width: 900px) {
   .hero__rail { display: none; }
 }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 // A video that starts playing (muted) the moment it scrolls into view and pauses when it
-// leaves — like Apple's in-page product videos. Shows a labelled placeholder until the real
+// leaves, like Apple's in-page product videos. Shows a labelled placeholder until the real
 // file is dropped into public/videos/, so the layout looks right before the footage arrives.
 export default function AutoVideo({ src, poster, caption, ratio = '4 / 3' }) {
   const ref = useRef(null)
@@ -30,7 +30,6 @@ export default function AutoVideo({ src, poster, caption, ratio = '4 / 3' }) {
             <path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none" />
           </svg>
           <span>Video coming soon</span>
-          <small>drop the file into <code>public/videos/</code></small>
         </div>
       ) : (
         <video
