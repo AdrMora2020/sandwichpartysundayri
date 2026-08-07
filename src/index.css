@@ -322,29 +322,41 @@ section[id] { scroll-margin-top: 88px; }
 .snap {
   display: inline-block; margin: 0; padding: 12px 12px 14px; background: #fffdf6;
   border-radius: 5px; box-shadow: 0 20px 46px rgba(110,74,38,0.26);
-  position: relative; cursor: default; max-width: 300px;
+  position: relative; cursor: default;
+  /* the card sets the width; the photo always fills it exactly (never overflows the frame) */
+  width: 294px; max-width: 100%;
 }
 .snap::before {
   content: ''; position: absolute; top: -14px; left: 50%; transform: translateX(-50%) rotate(-4deg);
   width: 104px; height: 28px; background: rgba(224,168,46,0.5); box-shadow: 0 2px 6px rgba(0,0,0,0.08);
 }
 .snap--grape::before { background: rgba(116,48,74,0.45); }
-.snap img { display: block; width: 270px; height: auto; max-height: 360px; object-fit: cover; border-radius: 2px; }
+.snap img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; border-radius: 2px; }
 .snap figcaption { font-family: 'Pacifico', cursive; color: var(--grape); font-size: 18px; margin-top: 12px; text-align: center; }
-@media (max-width: 480px) { .snap img { width: 230px; } }
+@media (max-width: 480px) { .snap { width: 254px; } }
 
 /* a photo tucked into a section's top corner, beside the heading (text stays put) */
 .side-photo { position: absolute; top: clamp(60px, 8vh, 116px); z-index: 4; }
 .side-photo--right { right: clamp(14px, 4vw, 78px); }
 .side-photo--left  { left:  clamp(14px, 4vw, 78px); }
-.side-photo .snap { max-width: 208px; padding: 10px 10px 12px; }
-.side-photo .snap img { width: 184px; max-height: 240px; object-fit: cover; }
+.side-photo .snap { width: 208px; padding: 10px 10px 12px; }
+.side-photo .snap img { max-height: 240px; }
 .side-photo .snap figcaption { font-size: 15px; margin-top: 9px; }
+/* below the float breakpoint the photo drops inline, so it needs its own gutter */
 @media (max-width: 1200px) {
-  .side-photo { position: static; display: flex; justify-content: center; margin: 32px 0 0; }
+  .side-photo { position: static; display: flex; justify-content: center; margin: 32px 0 0; padding: 0 24px; }
   .side-photo--left { justify-content: flex-start; }
   .side-photo--right, .side-photo--left { right: auto; left: auto; }
-  .side-photo .snap img { width: 240px; max-height: none; }
+  .side-photo .snap { width: 264px; padding: 12px 12px 14px; }
+  .side-photo .snap img { max-height: 320px; }
+  .side-photo .snap figcaption { font-size: 17px; margin-top: 11px; }
+}
+/* phones: centre it and let the card shrink with the viewport, tape and all */
+@media (max-width: 700px) {
+  .side-photo { padding: 0 20px; margin-top: 26px; }
+  .side-photo--left, .side-photo--right { justify-content: center; }
+  .side-photo .snap { width: 248px; }
+  .side-photo .snap img { max-height: 300px; }
 }
 
 /* plain framed photo (About SPS, in the old video slot) */
