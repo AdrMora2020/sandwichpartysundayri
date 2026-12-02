@@ -3,7 +3,7 @@
 export const CONTACT = {
   email: 'lucasj61106@gmail.com',
   // Digits only, e.g. '4015551234'. Leave empty and the phone row stays hidden.
-  phone: '',
+  phone: '4012048166',
   instagram: 'sandwichpartysundayri',
 }
 
