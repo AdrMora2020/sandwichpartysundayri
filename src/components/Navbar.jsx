@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { instagramUrl, openContact } from '../contact.js'
 
 const LINKS = [
   { label: 'Home', href: '#top' },
@@ -93,8 +94,8 @@ export default function Navbar() {
               <div className="drawer__foot">
                 <a className="drawer__donate" href="https://buy.stripe.com/5kQbJ1axX3aa277bDm9sk04" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Donate ♥</a>
                 <div className="drawer__socials">
-                  <a href="https://www.instagram.com/sandwichpartysundayri?utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
-                  <a href="mailto:lucasj61106@gmail.com">Email</a>
+                  <a href={instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>
+                  <a href="#connect" onClick={(e) => { e.preventDefault(); setOpen(false); openContact() }}>Email &amp; phone</a>
                 </div>
               </div>
 

@@ -10,6 +10,8 @@ import Crumbs from './components/Crumbs.jsx'
 import Marquee from './components/Marquee.jsx'
 import Facts from './components/Facts.jsx'
 import Flourishes from './components/Flourishes.jsx'
+import ContactSheet from './components/ContactSheet.jsx'
+import { CONTACT, formatPhone } from './contact.js'
 
 /* Fade/rise-in wrapper for sections as they enter the viewport */
 function Reveal({ children, delay = 0 }) {
@@ -178,11 +180,15 @@ export default function App() {
             <a href="#about-sps">About</a>
             <a href="#donate">Donate</a>
             <a href="#connect">Connect</a>
-            <a href="mailto:lucasj61106@gmail.com">Email</a>
           </nav>
+          <p className="footer__contact">
+            <span>{CONTACT.email}</span>
+            {CONTACT.phone && <span>{formatPhone(CONTACT.phone)}</span>}
+          </p>
         </div>
       </footer>
 
+      <ContactSheet />
       <Analytics />
     </div>
   )

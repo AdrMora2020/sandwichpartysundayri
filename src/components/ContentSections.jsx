@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import Crumbs from './Crumbs.jsx'
 import ScienceArt from './ScienceArt.jsx'
 import Polaroid from './Polaroid.jsx'
+import { ContactCards } from './ContactSheet.jsx'
 
 function Reveal({ children, delay = 0 }) {
   return (
@@ -166,10 +167,7 @@ export function Connect() {
         <Reveal><span className="kicker">Say Hello</span><h2 className="section__title">Connect with SPS</h2></Reveal>
         <Reveal delay={0.05}>
           <p className="lead">Follow the journey, share it, or reach out to get involved.</p>
-          <div className="connect-row">
-            <a className="connect-link" href="https://www.instagram.com/sandwichpartysundayri?utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a className="connect-link" href="mailto:lucasj61106@gmail.com">Email</a>
-          </div>
+          <ContactCards />
         </Reveal>
       </div>
     </section>

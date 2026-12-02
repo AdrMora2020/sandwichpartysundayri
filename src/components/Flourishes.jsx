@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion'
+import { openContact } from '../contact.js'
+import { HeartIcon } from './Icons.jsx'
 
-// Thin reading-progress bar pinned to the top + a heart "back to top" button that
-// fades in once you've scrolled past the hero.
+// Thin reading-progress bar pinned to the top + a heart button that opens the
+// contact sheet once you've scrolled past the hero (the sheet has "Back to top").
 export default function Flourishes() {
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 })
@@ -22,8 +24,9 @@ export default function Flourishes() {
         {showTop && (
           <motion.button
             className="to-top"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            aria-label="Back to top"
+            onClick={openContact}
+            aria-label="Contact Sandwich Party Sunday"
+            aria-haspopup="dialog"
             initial={{ opacity: 0, scale: 0.6, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.6, y: 10 }}
@@ -31,9 +34,7 @@ export default function Flourishes() {
             whileTap={{ scale: 0.92 }}
             transition={{ type: 'spring', stiffness: 320, damping: 22 }}
           >
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-              <path d="M12 21s-7.5-4.6-10-9.3C.6 8.9 2 5.5 5.2 5.5c1.9 0 3.1 1 3.8 2 .7-1 1.9-2 3.8-2 3.2 0 4.6 3.4 3.2 6.2C19.5 16.4 12 21 12 21z" />
-            </svg>
+            <HeartIcon size={24} />
           </motion.button>
         )}
       </AnimatePresence>
