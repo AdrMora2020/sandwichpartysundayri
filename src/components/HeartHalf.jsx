@@ -1,44 +1,26 @@
-import { useState } from 'react'
-import HeartSVG from './HeartSVG.jsx'
+// One half of the logo, clipped along a torn centre seam. Both halves share the
+// same zigzag, so they line up when closed and look ripped when they part.
+export const SEAM = { teeth: 11, amp: 5.5, ratio: 1018 / 1080 } // amp is % of the heart's width
 
-// Build a jagged "torn" centre line so the heart rips apart instead of splitting clean.
-// Left and right share the exact same zigzag edge, so they line up perfectly when closed
-// and reveal the torn edges as they pull apart.
-function buildZigzag(teeth = 11, amp = 5.5) {
-  const cx = 50
-  const pts = []
-  for (let i = 0; i <= teeth; i++) {
-    const y = (i / teeth) * 100
-    const x = cx + (i % 2 === 0 ? -amp : amp)
-    pts.push(`${x}% ${y}%`)
-  }
-  const seam = pts.join(', ')
-  return {
-    left: `polygon(0% 0%, ${seam}, 0% 100%)`,
-    right: `polygon(100% 0%, ${seam}, 100% 100%)`,
-  }
+const points = (nudge) => Array.from({ length: SEAM.teeth + 1 }, (_, i) => `${50 + nudge + (i % 2 ? SEAM.amp : -SEAM.amp)}% ${(i / SEAM.teeth) * 100}%`).join(', ')
+// The left half reaches a hair past the seam, so no light shows through while it is closed.
+const CLIP = { left: `polygon(0% 0%, ${points(0.3)}, 0% 100%)`, right: `polygon(100% 0%, ${points(0)}, 100% 100%)` }
+
+// The same picture everywhere in the hero, so it downloads once. index.html asks for it early, with the same sizes.
+export const HEART = {
+  src: '/logo/heart-1080.webp',
+  srcSet: '/logo/heart-800.webp 800w, /logo/heart-1080.webp 1080w',
+  sizes: '(max-width: 799px) 62vw, 760px',
+  width: 1080,
+  height: 1018,
+  alt: '',
 }
-const ZZ = buildZigzag()
 
-// Renders one half of the heart, clipped along the torn centre seam.
-// Uses the real logo at /logo/heart-full.png if present; otherwise the built-in SVG.
 export default function HeartHalf({ side }) {
-  const [useImg, setUseImg] = useState(true)
-  const clip = side === 'left' ? ZZ.left : ZZ.right
-
   return (
-    <div style={{ width: '100%', height: '100%', clipPath: clip, WebkitClipPath: clip }}>
-      {useImg ? (
-        <img
-          src="/logo/heart-full.png"
-          alt=""
-          aria-hidden="true"
-          onError={() => setUseImg(false)}
-          style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
-        />
-      ) : (
-        <HeartSVG id={side} />
-      )}
-    </div>
+    <img
+      {...HEART}
+      style={{ clipPath: CLIP[side], WebkitClipPath: CLIP[side] }}
+    />
   )
 }

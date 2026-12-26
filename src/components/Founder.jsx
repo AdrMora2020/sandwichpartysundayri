@@ -1,62 +1,23 @@
-import { motion } from 'framer-motion'
-import Crumbs from './Crumbs.jsx'
+import Photo from './Photo.jsx'
+import Reveal from './Reveal.jsx'
+import Thread from './Thread.jsx'
 
-function Reveal({ children, delay = 0 }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 36 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay }}
-    >
-      {children}
-    </motion.div>
-  )
-}
-
-// "About Me": the founder's personal story, paired with a candid shot of him
-// bagging lunches on a Sunday. Photo gracefully hides itself if the file is missing.
 export default function Founder() {
   return (
-    <section className="section section--founder" id="founder">
-      <Crumbs variant={1} />
-      <div className="wrap">
-        <Reveal>
-          <span className="kicker">About Me</span>
-          <h2 className="section__title">Meet the Founder</h2>
+    <section className="section has-thread" id="founder" aria-labelledby="founder-h">
+      <Thread route="founder" />
+      <div className="wrap founder">
+        <Reveal as="figure" className="founder__photo">
+          <Photo name="lucas" sizes="(max-width: 899px) 80vw, 420px" alt="Lucas Johnson, smiling, in a light blue sweater." />
+          <figcaption><strong>Lucas Johnson</strong>Founder and Executive Director</figcaption>
         </Reveal>
-
-        <div className="founder-grid">
-          <Reveal delay={0.05}>
-            <figure className="founder-photo">
-              <img
-                src="/team/lucas-johnson.png"
-                alt="Portrait of Lucas Johnson, founder of Sandwich Party Sunday"
-                onError={(e) => { e.currentTarget.closest('.founder-photo').style.display = 'none' }}
-              />
-              <figcaption>Lucas Johnson, Founder &amp; Executive Director</figcaption>
-            </figure>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <div className="founder-copy">
-              <p className="founder-hi">Hello, beautiful soul.</p>
-              <p>
-                My name is <strong>Lucas Johnson</strong>, and I'm a student at the University of Rhode Island
-                pursuing a degree in <strong>neuroscience</strong>, with dreams of working in research one day, to
-                help change the way our world understands its own thoughts and emotions.
-              </p>
-              <p>
-                I started Sandwich Party Sunday independently in the summer of <strong>'24</strong>, with a goal of
-                improving the overall emotional status of our disadvantaged community in Rhode Island, a community
-                saturated in negative thoughts and self-beliefs, one bagged lunch at a time.
-              </p>
-              <p>
-                It's a goal I'll continue to pursue and amplify in the summer of <strong>'25</strong> and beyond.
-              </p>
-              <p className="founder-sign">Peace &amp; Love,<br /><span>Lucas</span></p>
-            </div>
-          </Reveal>
+        <div className="prose">
+          <h2 className="h2" id="founder-h">Meet the founder</h2>
+          <p className="script founder__hi">Hello, beautiful soul.</p>
+          <p>My name is Lucas Johnson, and I&rsquo;m a student at the University of Rhode Island pursuing a degree in neuroscience, with dreams of working in research one day, to help change the way our world understands its own thoughts and emotions.</p>
+          <p>I started Sandwich Party Sunday independently in the summer of 2023, with a goal of lifting the emotional wellbeing of our community in Rhode Island, one bagged lunch at a time.</p>
+          <p>It&rsquo;s a goal I&rsquo;ll continue to pursue and amplify.</p>
+          <p className="founder__sign">Peace &amp; Love, <span className="script">Lucas</span></p>
         </div>
       </div>
     </section>
