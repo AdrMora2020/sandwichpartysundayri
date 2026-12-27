@@ -37,7 +37,7 @@ export default function useStage(load, onFail) {
     wake.current = () => { if (!raf && scene && seen) raf = requestAnimationFrame(frame) }
 
     async function start() {
-      if (busy || scene || gone) return
+      if (busy || scene || gone || !el.clientWidth) return // no width: this one is for another screen size
       busy = true
       try { scene = await load(el) } catch (e) { if (import.meta.env.DEV) console.error(e) }
       busy = false
@@ -46,7 +46,7 @@ export default function useStage(load, onFail) {
       else wake.current()
     }
 
-    // The scene sticks to the screen, so watch the tall box it travels in
+    // Some scenes stick to the screen, so watch the tall box they travel in
     const room = el.parentElement.parentElement
     const far = new IntersectionObserver(([e]) => {
       near = e.isIntersecting
@@ -58,10 +58,11 @@ export default function useStage(load, onFail) {
     on.observe(room)
 
     const poke = () => wake.current()
+    const resized = () => { if (near) start(); poke() }
     const lost = (e) => { e.preventDefault(); scene = null }
     const back = () => { if (near) start() }
     window.addEventListener('scroll', poke, { passive: true })
-    window.addEventListener('resize', poke)
+    window.addEventListener('resize', resized)
     el.addEventListener('webglcontextlost', lost)
     el.addEventListener('webglcontextrestored', back)
     return () => {
@@ -70,7 +71,7 @@ export default function useStage(load, onFail) {
       far.disconnect()
       on.disconnect()
       window.removeEventListener('scroll', poke)
-      window.removeEventListener('resize', poke)
+      window.removeEventListener('resize', resized)
       el.removeEventListener('webglcontextlost', lost)
       el.removeEventListener('webglcontextrestored', back)
     }

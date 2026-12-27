@@ -1,9 +1,11 @@
 // Bread crumbs on a grape table. They gather into a number made of exactly that many
-// crumbs, break apart into the next one, and scatter when you brush them.
+// crumbs, and break apart into the next one.
 import { camera, mesh, program } from './kit.js'
 
 const MAX = 1200
 const TILT = 1.16 // how steeply we look down at the table
+const FAR = 3.4 // and from how far away
+const ROOM = 1.09 // how much wider the picture is than the number
 const rand = (seed) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
 
 // Spread `count` points evenly inside the shape of a number, in the headline font.
@@ -176,9 +178,8 @@ export function createCrumbs(canvas) {
     settled = false
   }
 
-  // finger: { x, z, vx, vz, on } on the table, or null
-  function step(dt, finger) {
-    if (settled && !finger) return false
+  function step(dt) {
+    if (settled) return false
     let busy = 0
     const drag = Math.exp(-5.2 * dt)
     for (let i = 0; i < used; i++) {
@@ -187,21 +188,9 @@ export function createCrumbs(canvas) {
       const size = goal[v + 2]
       const pull = 34 * slow[i]
       const floor = at[k + 3] * 0.85
-      const low = at[k + 1] <= floor + 0.002
       vel[v] += (goal[v] - at[k]) * pull * dt
       vel[v + 2] += (goal[v + 1] - at[k + 2]) * pull * dt
       vel[v + 1] -= 7.5 * dt
-      if (finger) {
-        const dx = at[k] - finger.x
-        const dz = at[k + 2] - finger.z
-        const d = Math.hypot(dx, dz) + 1e-4
-        if (d < finger.r) {
-          const push = (1 - d / finger.r) * 26 * dt
-          vel[v] += (dx / d) * push + finger.vx * dt * 9 * (1 - d / finger.r)
-          vel[v + 2] += (dz / d) * push + finger.vz * dt * 9 * (1 - d / finger.r)
-          if (low) vel[v + 1] += push * 1.1 * slow[i]
-        }
-      }
       vel[v] *= drag
       vel[v + 2] *= drag
       at[k] += vel[v] * dt
@@ -213,44 +202,23 @@ export function createCrumbs(canvas) {
       spin[k + 2] += speed * dt * 5 * (i % 2 ? 1 : -1)
       if (speed > 0.004 || Math.abs(size - at[k + 3]) > size * 0.01 + 0.0002) busy++
     }
-    if (!busy && !finger) { used = live; settled = true }
+    if (!busy) { used = live; settled = true }
     return !settled
   }
 
-  let cam = null
   // Fit the number, one unit wide, into the canvas with a little room around it
-  function view({ room = 1.16, leanX = 0, leanY = 0 } = {}) {
+  function view() {
     const aspect = canvas.width / canvas.height
-    const span = Math.max(room, 0.56 * room * aspect)
-    const dist = 3.4
-    const tilt = TILT + leanY
-    const fov = 2 * Math.atan(span / aspect / 2 / dist)
-    cam = { fov, aspect, tilt, dist, eye: [Math.sin(leanX) * dist * 0.5, Math.sin(tilt) * dist, Math.cos(tilt) * dist], at: [0, 0, 0.012] }
-    return cam
-  }
-  // Where a point on the canvas (0..1 across and down) touches the table
-  function touch(u, v) {
-    const h = Math.tan(cam.fov / 2)
-    const f = [cam.at[0] - cam.eye[0], cam.at[1] - cam.eye[1], cam.at[2] - cam.eye[2]]
-    const l = Math.hypot(...f)
-    const fw = f.map((n) => n / l)
-    const rl = Math.hypot(fw[2], fw[0])
-    const right = [-fw[2] / rl, 0, fw[0] / rl]
-    const up = [right[1] * fw[2] - right[2] * fw[1], right[2] * fw[0] - right[0] * fw[2], right[0] * fw[1] - right[1] * fw[0]]
-    const sx = (u * 2 - 1) * h * cam.aspect
-    const sy = (1 - v * 2) * h
-    const d = fw.map((n, i) => n + right[i] * sx + up[i] * sy)
-    const t = -cam.eye[1] / d[1]
-    return [cam.eye[0] + d[0] * t, cam.eye[2] + d[2] * t]
+    const span = ROOM * Math.max(1, 0.56 * aspect)
+    return { fov: 2 * Math.atan(span / aspect / 2 / FAR), aspect, eye: [0, Math.sin(TILT) * FAR, Math.cos(TILT) * FAR], at: [0, 0, 0.012] }
   }
 
   function draw(ink) {
-    if (!cam) view()
     gl.viewport(0, 0, canvas.width, canvas.height)
     gl.clearColor(0, 0, 0, 0)
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
     if (!used) return
-    const m = camera(cam)
+    const m = camera(view())
     gl.bindBuffer(gl.ARRAY_BUFFER, atBuf)
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, at, 0, used * 4)
     gl.bindBuffer(gl.ARRAY_BUFFER, spinBuf)
@@ -272,5 +240,5 @@ export function createCrumbs(canvas) {
       gl.drawElementsInstanced(gl.TRIANGLES, ball.count, gl.UNSIGNED_SHORT, 0, used)
     }
   }
-  return { gl, show, step, view, touch, draw, get count() { return live } }
+  return { show, step, draw }
 }

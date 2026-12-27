@@ -16,7 +16,7 @@ export const NAV = [
 ]
 
 // When and where, for the menu and the Get involved section
-export const SUNDAY = { when: 'Sunday at 11:00 AM', where: 'Mathewson Street Church', address: '134 Mathewson Street, Providence' }
+export const SUNDAY = { when: 'Sunday at 11:00\u00a0AM', where: 'Mathewson Street Church', address: '134 Mathewson Street, Providence' }
 
 export const HERO = {
   title: ['More than a sandwich.', 'A place to contribute.'],

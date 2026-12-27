@@ -5,7 +5,7 @@ the repo is public. Run:  python3 scripts/photos.py   (needs Pillow, and a Mac
 for the iPhone .heic files)"""
 import io, json, subprocess, tempfile
 from pathlib import Path
-from PIL import Image, ImageCms, ImageOps
+from PIL import Image, ImageChops, ImageCms, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / '.revamp-assets'
@@ -13,7 +13,7 @@ OUT = ROOT / 'public' / 'photos'
 
 # name: (source, crop as left, top, right, bottom shares of the photo, widths to export)
 PHOTOS = {
-    'community':  ('IMG_6341.PNG', (0, 0, 1, 1), [640, 1024, 1600, 2400]),
+    'community':  ('IMG_6341.PNG', (0, 0, 1, 1), [1080, 1680, 2560, 3200]),
     'shirt':      ('IMG_4180.heic', (0, 0, 1, 0.87), [480, 800, 1200]),
     'friends':    ('IMG_3915.heic', (0.075, 0.112, 1, 0.592), [480, 800, 1200]),
     'grant':      ('IMG_0667.HEIC', (0.16, 0.2, 0.86, 0.725), [480, 900]),
@@ -25,6 +25,9 @@ PHOTOS = {
     'lucas':      ('originals/lucas-johnson.png', (0.0114, 0.0111, 0.9886, 0.9889), [320, 516]),
     'table':      ('table.png', (0, 0, 1, 1), [480, 720]),   # first frame of the video, see scripts/video.sh
 }
+# The hero photo fills the screen, larger than it was taken. It is made a little brighter, sharpened,
+# and enlarged here with care instead of by the browser. The whole photo gets the same treatment.
+HERO = {'community'}
 SRGB = ImageCms.createProfile('sRGB')
 
 def load(path):
@@ -46,15 +49,35 @@ def save(im, path, **kw):
     clean.paste(im)
     clean.save(path, 'WEBP', method=6, **kw)
 
+def brighten(im):
+    """Lifts the middle tones. Black stays black and white stays white."""
+    def tone(v):
+        y = (v / 255) ** 0.86
+        return round(255 * min(1, max(0, y + 0.2 * y * (1 - y) * (y - 0.35))))
+    return im.point([tone(v) for v in range(256)] * 3)
+
+def sharpen(im):
+    """Makes edges stronger and leaves camera grain in the flat parts alone."""
+    soft = im.filter(ImageFilter.GaussianBlur(1.1))
+    def boost(v):
+        t = min(1, max(0, (abs(v - 128) - 2) / 7))
+        return round(128 + max(-127, min(127, (v - 128) * (0.3 + 1.45 * t * t * (3 - 2 * t)))))
+    edges = ImageChops.subtract(im, soft, 1, 128).point([boost(v) for v in range(256)] * 3)
+    return ImageChops.add(soft, edges, 1, -128)
+
 OUT.mkdir(parents=True, exist_ok=True)
 manifest = {}
 for name, (src, (l, t, r, b), widths) in PHOTOS.items():
     im = load(SRC / src)
     im = im.crop((round(l * im.width), round(t * im.height), round(r * im.width), round(b * im.height)))
-    sizes = [w for w in widths if w <= im.width]
+    hero = name in HERO
+    if hero: im = sharpen(brighten(im))
+    sizes = [w for w in widths if hero or w <= im.width]
     for w in sizes:
         h = round(im.height * w / im.width)
-        save(im.resize((w, h), Image.LANCZOS), OUT / f'{name}-{w}.webp', quality=78)
+        out = im.resize((w, h), Image.LANCZOS)
+        if hero: out = out.filter(ImageFilter.UnsharpMask(1.4 if w > im.width else 0.7, 35, 3))
+        save(out, OUT / f'{name}-{w}.webp', quality=80 if hero else 78)
     manifest[name] = {'widths': sizes, 'ratio': round(im.height / im.width, 5)}
 (ROOT / 'src' / 'photos.json').write_text(json.dumps(manifest, indent=2) + '\n')
 
