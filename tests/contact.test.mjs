@@ -2,13 +2,14 @@
 import { test, beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
 import handler from '../api/contact.js'
+import { CONTACT, handOff } from '../src/contact.js'
 
 const good = { name: 'Sam Rivera', email: 'sam@example.com', phone: '', interest: 'contribute', message: 'I can help on Sunday.', elapsed: 9000, website: '' }
 let sent, logs
 beforeEach(() => {
   sent = []; logs = []
   process.env.RESEND_API_KEY = 'test'; process.env.CONTACT_TO = 'inbox@example.com'; delete process.env.CONTACT_FROM
-  globalThis.fetch = async (url, o) => { sent.push(JSON.parse(o.body)); return { ok: true, status: 200 } }
+  globalThis.fetch = async (url, o) => { sent.push({ ...JSON.parse(o.body), agent: o.headers['User-Agent'] }); return { ok: true, status: 200 } }
   console.error = (...a) => logs.push(a.join(' '))
 })
 async function post(body, { method = 'POST', headers = {} } = {}) {
@@ -20,6 +21,18 @@ async function post(body, { method = 'POST', headers = {} } = {}) {
 test('sends a valid message with reply-to set', async () => {
   const r = await post(good)
   assert.equal(r.code, 200); assert.equal(sent.length, 1); assert.equal(sent[0].reply_to, 'sam@example.com')
+})
+test('only the key is needed: messages go to the address on the site, from the default sender', async () => {
+  delete process.env.CONTACT_TO
+  assert.equal((await post(good)).code, 200)
+  assert.deepEqual(sent[0].to, [CONTACT.email]); assert.match(sent[0].from, /onboarding@resend\.dev/); assert.ok(sent[0].agent)
+})
+test('the ready-made message carries everything typed, safely encoded', () => {
+  const m = handOff({ name: ' Ana & Co ', phone: '', message: 'Hi?\n100% yes #1 & more' }, 'Donate supplies')
+  assert.equal(new URL(m.gmail).searchParams.get('body'), 'Hi?\n100% yes #1 & more\n\nAna & Co')
+  assert.equal(new URL(m.gmail).searchParams.get('to'), CONTACT.email)
+  assert.equal(new URL(m.mail).searchParams.get('subject'), 'SPS website: Donate supplies')
+  assert.equal(new URL(m.text).searchParams.get('body'), 'Hi?\n100% yes #1 & more\n\nAna & Co')
 })
 test('rejects wrong method, type, size, origin and body', async () => {
   assert.equal((await post(good, { method: 'GET' })).code, 405)
@@ -45,7 +58,8 @@ test('escapes html and strips newlines from the subject', async () => {
   assert.ok(!sent[0].html.includes('<script>')); assert.ok(!/[\r\n]/.test(sent[0].subject))
 })
 test('provider failure, network failure and missing setup are errors, with nothing personal logged', async () => {
-  globalThis.fetch = async () => ({ ok: false, status: 403 }); assert.equal((await post(good)).code, 502)
+  globalThis.fetch = async () => ({ ok: false, status: 403, json: async () => ({ name: 'validation_error', message: 'only to sam@example.com' }) }); assert.equal((await post(good)).code, 502)
+  assert.match(logs[0], /403 validation_error/)
   globalThis.fetch = async () => { throw new Error('sam@example.com') }; assert.equal((await post(good)).code, 502)
   delete process.env.RESEND_API_KEY; assert.equal((await post(good)).code, 503)
   assert.equal(logs.length, 3); assert.ok(!/sam|Sunday|Rivera/i.test(logs.join()))

@@ -686,7 +686,12 @@ html.going-up section[id] { scroll-margin-top: calc(-84px + max(0px, 90px - clam
 .field__error svg { flex: none; margin-top: 2px; }
 .notice { padding: 18px 20px; border: 2px solid var(--error); border-radius: var(--r-m); background: var(--error-soft); }
 .notice:focus { outline: 3px solid var(--error); outline-offset: 2px; }
-.notice a { display: inline-block; padding: 9px 0; font-weight: 700; } /* 45px tall on one line, evenly spaced when a link wraps */
+.notice a:not(.btn) { display: inline-block; padding: 9px 0; font-weight: 700; } /* 45px tall on one line, evenly spaced when a link wraps */
+.notice__ways { display: flex; flex-wrap: wrap; gap: 14px 12px; margin: 16px 0 14px; }
+.notice__ways .btn { flex: 1 1 140px; padding-inline: 14px; white-space: nowrap; }
+.notice__direct { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.notice__direct a { overflow-wrap: anywhere; }
+@media (max-width: 339px) { .notice { padding: 16px 14px; } .notice__direct { font-size: 0.875rem; } .notice__direct a:not(.btn) { padding-block: 12px; } }
 .form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form__end { display: grid; gap: 14px; justify-items: start; }
 .form__end p { font-size: 1rem; }

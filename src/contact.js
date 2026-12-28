@@ -13,6 +13,18 @@ export const instagramUrl = `https://www.instagram.com/${CONTACT.instagram}?utm_
 // which silently does nothing when no mail app is set up (the reported bug).
 export const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT.email)}&su=${encodeURIComponent('Hello from the SPS website')}`
 
+// The same message, ready to send from the visitor's own Gmail, mail app or phone.
+// Used when the form itself can't send, so nobody has to type it twice.
+export function handOff({ name, phone, message }, interest) {
+  const subject = encodeURIComponent(`SPS website: ${interest}`)
+  const body = encodeURIComponent([message.trim(), [name.trim(), phone.trim()].filter(Boolean).join('\n')].join('\n\n'))
+  return {
+    gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT.email)}&su=${subject}&body=${body}`,
+    mail: `mailto:${CONTACT.email}?subject=${subject}&body=${body}`,
+    text: `sms:+1${CONTACT.phone}?&body=${body}`, // "?&" works on both iPhone and Android
+  }
+}
+
 export function formatPhone(digits) {
   const d = digits.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '')
   return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : digits

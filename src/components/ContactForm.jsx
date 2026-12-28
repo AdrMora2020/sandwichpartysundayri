@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { INTERESTS, LIMITS, MIN_FILL_MS, validate } from '../../shared/contact-rules.js'
-import { CONTACT, formatPhone } from '../contact.js'
-import { AlertIcon, CheckIcon } from './Icons.jsx'
+import { CONTACT, formatPhone, handOff } from '../contact.js'
+import { AlertIcon, CheckIcon, ExternalIcon, MailIcon, MessageIcon } from './Icons.jsx'
 
 const EMPTY = { name: '', email: '', phone: '', message: '' }
 const LABELS = { name: 'Name', email: 'Email', phone: 'Phone', interest: 'Interest', message: 'Message' }
@@ -30,6 +30,7 @@ export default function ContactForm({ interest, setInterest, draft }) {
   const failed = useRef(null)
   const done = useRef(null)
   const bad = ORDER.filter((k) => errors[k])
+  const own = state === 'failed' && handOff(data, INTERESTS[interest])
 
   // Move focus to the result of a submit, whatever it was, and bring it on screen.
   // Safari focuses a message above the screen without scrolling to it, and it drops
@@ -113,8 +114,14 @@ export default function ContactForm({ interest, setInterest, draft }) {
       )}
       {state === 'failed' && (
         <div className="notice" ref={failed} tabIndex={-1} role="alert">
-          <p><strong>Your message did not send.</strong> What you typed is still here, so you can try again. Or reach Lucas directly:</p>
-          <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><br /><a href={`tel:+1${CONTACT.phone}`}>{formatPhone(CONTACT.phone)}</a></p>
+          <p><strong>Your message did not send from this page.</strong> Pick one of these and it opens with your message already written.</p>
+          <div className="notice__ways">
+            <a className="btn btn--grape" href={own.gmail} target="_blank" rel="noopener noreferrer"><ExternalIcon size={18} />Gmail<span className="sr-only"> (opens in a new tab)</span></a>
+            <a className="btn btn--line" href={own.mail}><MailIcon size={18} />Mail app</a>
+            <a className="btn btn--line" href={own.text}><MessageIcon size={18} />Text Lucas</a>
+          </div>
+          <p>Or reach Lucas directly:</p>
+          <p className="notice__direct"><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><a href={`tel:+1${CONTACT.phone}`}>{formatPhone(CONTACT.phone)}</a></p>
         </div>
       )}
 

@@ -119,14 +119,14 @@ npm run preview
 
 ## The contact form
 
-[api/contact.js](api/contact.js) checks the message and emails it. If the email does not go out, the visitor is told so and shown the email address and phone number. Personal details are never logged.
+[api/contact.js](api/contact.js) checks the message and emails it. If the email does not go out, the visitor is told so, and can send the same message, already written, from Gmail, their mail app or a text. Personal details are never logged.
 
 Set these in Vercel under **Settings > Environment Variables**, or in `.env.local` for local testing:
 
 | Name | |
 |---|---|
 | `RESEND_API_KEY` | Required |
-| `CONTACT_TO` | Required. The inbox that receives messages |
+| `CONTACT_TO` | The inbox that receives messages. Without it they go to the address in [src/contact.js](src/contact.js) |
 | `CONTACT_FROM` | A sender on a domain verified in Resend, such as `SPS Website <hello@sandwichpartysundayri.com>`. Without it, Resend only delivers to the account's own email address |
 
 **Rate limit.** Serverless functions don't share memory, so a counter in code would not hold. The limit is a firewall rule, and the free Vercel plan includes one. In the project: **Firewall > Configure > New Rule**, if **Request Path** equals `/api/contact`, then **Rate Limit**, fixed window, 5 requests per 60 seconds, by IP address, respond with 429, then **Publish**. Do this before the form goes live.

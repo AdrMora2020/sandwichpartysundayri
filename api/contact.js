@@ -2,7 +2,8 @@
 //
 // Environment variables (Vercel > Project > Settings > Environment Variables):
 //   RESEND_API_KEY  required
-//   CONTACT_TO      required, the inbox that receives messages
+//   CONTACT_TO      optional, the inbox that receives messages. Without it they go
+//                   to the address the site shows, in src/contact.js
 //   CONTACT_FROM    optional, e.g. "SPS Website <hello@sandwichpartysundayri.com>".
 //                   Needs a domain verified in Resend. The default sender only
 //                   delivers to the Resend account's own email address.
@@ -11,6 +12,7 @@
 // instances don't share memory, so a counter here would not hold. See README.
 // Never log what people typed. Only status codes go to the logs.
 import { INTERESTS, MIN_FILL_MS, validate } from '../shared/contact-rules.js'
+import { CONTACT } from '../src/contact.js'
 
 const MAX_BODY = 12_000
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
@@ -46,9 +48,9 @@ export default async function handler(req, res) {
   if (!ok) return res.status(422).json({ error: 'fields', fields: errors })
 
   const key = process.env.RESEND_API_KEY?.trim()
-  const to = process.env.CONTACT_TO?.trim()
-  if (!key || !to) {
-    console.error('contact: RESEND_API_KEY or CONTACT_TO is not set')
+  const to = process.env.CONTACT_TO?.trim() || CONTACT.email
+  if (!key) {
+    console.error('contact: RESEND_API_KEY is not set')
     return res.status(503).json({ error: 'unavailable' })
   }
 
@@ -57,7 +59,7 @@ export default async function handler(req, res) {
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'User-Agent': 'sps-website/1.0' }, // Resend turns away requests without a User-Agent
       signal: AbortSignal.timeout(8000),
       body: JSON.stringify({
         from: process.env.CONTACT_FROM?.trim() || 'SPS Website <onboarding@resend.dev>',
@@ -69,7 +71,9 @@ export default async function handler(req, res) {
       }),
     })
     if (!r.ok) {
-      console.error('contact: resend status', r.status)
+      // Resend's short name for the problem. Its longer message can hold an email address, so that stays out.
+      const { name } = (await r.json().catch(() => null)) ?? {}
+      console.error('contact: resend status', r.status, /^[a-z_]+$/.test(name) ? name : '')
       return res.status(502).json({ error: 'send' })
     }
   } catch (e) {
