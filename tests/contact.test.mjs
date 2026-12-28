@@ -27,6 +27,12 @@ test('only the key is needed: messages go to the address on the site, from the d
   assert.equal((await post(good)).code, 200)
   assert.deepEqual(sent[0].to, [CONTACT.email]); assert.match(sent[0].from, /onboarding@resend\.dev/); assert.ok(sent[0].agent)
 })
+test('a refusal says why without saying who, and a half-typed inbox is caught', async () => {
+  globalThis.fetch = async () => ({ ok: false, status: 403, json: async () => ({ name: 'validation_error', message: 'only to sam@example.com' }) })
+  assert.deepEqual((await post(good)).body, { error: 'send', code: 403, reason: 'validation_error' })
+  process.env.CONTACT_TO = 'someone'
+  const r = await post(good); assert.equal(r.code, 503); assert.equal(r.body.error, 'inbox')
+})
 test('the ready-made message carries everything typed, safely encoded', () => {
   const m = handOff({ name: ' Ana & Co ', phone: '', message: 'Hi?\n100% yes #1 & more' }, 'Donate supplies')
   assert.equal(new URL(m.gmail).searchParams.get('body'), 'Hi?\n100% yes #1 & more\n\nAna & Co')

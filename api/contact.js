@@ -53,6 +53,10 @@ export default async function handler(req, res) {
     console.error('contact: RESEND_API_KEY is not set')
     return res.status(503).json({ error: 'unavailable' })
   }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) {
+    console.error('contact: CONTACT_TO is not a full email address')
+    return res.status(503).json({ error: 'inbox' })
+  }
 
   const interest = INTERESTS[values.interest]
   const rows = [['Name', oneLine(values.name)], ['Email', values.email], ['Phone', oneLine(values.phone) || 'Not given'], ['Interest', interest]]
@@ -73,12 +77,13 @@ export default async function handler(req, res) {
     if (!r.ok) {
       // Resend's short name for the problem. Its longer message can hold an email address, so that stays out.
       const { name } = (await r.json().catch(() => null)) ?? {}
-      console.error('contact: resend status', r.status, /^[a-z_]+$/.test(name) ? name : '')
-      return res.status(502).json({ error: 'send' })
+      const reason = /^[a-z_]+$/.test(name) ? name : ''
+      console.error('contact: resend status', r.status, reason)
+      return res.status(502).json({ error: 'send', code: r.status, reason })
     }
   } catch (e) {
     console.error('contact: resend request failed', e?.name)
-    return res.status(502).json({ error: 'send' })
+    return res.status(502).json({ error: 'network' })
   }
   return res.status(200).json({ ok: true })
 }
